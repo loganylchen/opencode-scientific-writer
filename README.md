@@ -32,6 +32,12 @@ This is the **OpenCode-compatible version** of the Scientific Writer plugin, con
 - **Bibliography management** - Automatic BibTeX generation and citation formatting
 - **Figure integration** - Images automatically referenced and organized
 
+## Acknowledgments
+
+This OpenCode plugin is a community port of the original **[Claude Scientific Writer](https://github.com/K-Dense-AI/claude-scientific-writer)** by **K-Dense Inc.** 
+
+We thank the original authors for creating this comprehensive scientific writing toolkit and making it available under the MIT license. This conversion enables OpenCode users to benefit from the same powerful research and writing capabilities.
+
 ## Quick Start
 
 ### Prerequisites

@@ -1,0 +1,142 @@
+name: Test OpenCode Plugin
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Validate opencode.json
+      run: |
+        python3 -c "
+        import json
+        import sys
+        
+        with open('opencode.json', 'r') as f:
+            config = json.load(f)
+        
+        # Check required fields
+        assert 'name' in config, 'Missing name field'
+        assert 'version' in config, 'Missing version field'
+        assert 'agents' in config, 'Missing agents field'
+        assert 'commands' in config, 'Missing commands field'
+        
+        # Check agents
+        for agent_name, agent_config in config['agents'].items():
+            assert 'description' in agent_config, f'Missing description for {agent_name}'
+            assert 'file' in agent_config, f'Missing file for {agent_name}'
+        
+        # Check commands  
+        for cmd_name, cmd_config in config['commands'].items():
+            assert 'description' in cmd_config, f'Missing description for {cmd_name}'
+            assert 'file' in cmd_config, f'Missing file for {cmd_name}'
+        
+        print(f'✅ Validated {len(config[\"agents\"])} agents and {len(config[\"commands\"])} commands')
+        print(f'✅ opencode.json is valid!')
+        "
+
+    - name: Check agent files exist
+      run: |
+        python3 << 'EOF'
+        import json
+        import os
+        import sys
+        
+        with open('opencode.json', 'r') as f:
+            config = json.load(f)
+        
+        errors = []
+        
+        # Check agent files
+        for agent_name, agent_config in config['agents'].items():
+            file_path = agent_config['file']
+            if not os.path.exists(file_path):
+                errors.append(f"❌ Missing agent file: {file_path}")
+            else:
+                # Check YAML frontmatter
+                with open(file_path, 'r') as f:
+                    content = f.read()
+                    if not content.startswith('---'):
+                        errors.append(f"❌ {file_path}: Missing YAML frontmatter")
+                    elif 'mode: subagent' not in content:
+                        errors.append(f"❌ {file_path}: Missing 'mode: subagent'")
+                    elif 'tools:' not in content:
+                        errors.append(f"❌ {file_path}: Missing 'tools:' section")
+        
+        # Check command files
+        for cmd_name, cmd_config in config['commands'].items():
+            file_path = cmd_config['file']
+            if not os.path.exists(file_path):
+                errors.append(f"❌ Missing command file: {file_path}")
+        
+        if errors:
+            for error in errors:
+                print(error)
+            sys.exit(1)
+        
+        print(f'✅ All {len(config["agents"])} agent files exist and have valid frontmatter')
+        print(f'✅ All {len(config["commands"])} command files exist')
+        EOF
+
+    - name: Check AGENTS.md exists
+      run: |
+        if [ -f "AGENTS.md" ]; then
+          echo "✅ AGENTS.md exists"
+        else
+          echo "❌ AGENTS.md is missing"
+          exit 1
+        fi
+
+  lint-markdown:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    
+    - name: Install markdownlint
+      run: npm install -g markdownlint-cli
+    
+    - name: Lint markdown files
+      run: |
+        markdownlint .opencode/**/*.md AGENTS.md README.md --ignore "**/node_modules/**" || true
+        echo "ℹ️  Markdown linting completed (non-blocking)"
+
+  test-structure:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Test plugin structure
+      run: |
+        echo "📁 Plugin Structure:"
+        echo "==================="
+        
+        # Count agents
+        AGENT_COUNT=$(find .opencode/agents -name "*.md" | wc -l)
+        echo "✅ Agents: $AGENT_COUNT"
+        
+        # Count commands
+        CMD_COUNT=$(find .opencode/commands -name "*.md" | wc -l)
+        echo "✅ Commands: $CMD_COUNT"
+        
+        # List all agents
+        echo ""
+        echo "📋 Available Agents:"
+        ls -1 .opencode/agents/*.md | xargs -n1 basename -s .md | sed 's/^/  - /'
+        
+        echo ""
+        echo "📋 Available Commands:"
+        ls -1 .opencode/commands/*.md | xargs -n1 basename -s .md | sed 's/^/  - /'
+        
+        echo ""
+        echo "✅ Plugin structure test passed!"
