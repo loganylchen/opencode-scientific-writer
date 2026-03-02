@@ -1,0 +1,22 @@
+{
+  "name": "opencode-scientific-writer",
+  "version": "0.1.0",
+  "description": "OpenCode plugin for scientific writing with 24 specialized agents",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo 'Run opencode to test the plugin'"
+  },
+  "dependencies": {},
+  "keywords": ["opencode", "plugin", "scientific-writing", "research", "academic"],
+  "author": "loganylchen (Converted from K-Dense Inc. Claude Scientific Writer)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loganylchen/opencode-scientific-writer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/loganylchen/opencode-scientific-writer/issues"
+  },
+  "homepage": "https://github.com/loganylchen/opencode-scientific-writer#readme"
+}
