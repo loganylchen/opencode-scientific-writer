@@ -1,0 +1,113 @@
+{
+  "name": "opencode-scientific-writer",
+  "version": "0.1.0",
+  "description": "OpenCode agent system for deep research and scientific writing. Generate publication-ready papers, literature reviews, grant proposals, clinical reports, and more.",
+  "author": "K-Dense Inc.",
+  "license": "MIT",
+  "homepage": "https://github.com/K-Dense-AI/opencode-scientific-writer",
+  "agents": {
+    "scientific-writing": {
+      "description": "Core scientific writing agent for manuscripts, papers, and academic documents",
+      "file": ".opencode/agents/scientific-writing.md"
+    },
+    "research-lookup": {
+      "description": "Real-time research information lookup with intelligent backend routing",
+      "file": ".opencode/agents/research-lookup.md"
+    },
+    "peer-review": {
+      "description": "Systematic peer review toolkit for manuscript and grant evaluation",
+      "file": ".opencode/agents/peer-review.md"
+    },
+    "literature-review": {
+      "description": "Comprehensive systematic literature reviews across multiple databases",
+      "file": ".opencode/agents/literature-review.md"
+    },
+    "citation-management": {
+      "description": "Citation search, metadata extraction, validation, and BibTeX generation",
+      "file": ".opencode/agents/citation-management.md"
+    },
+    "scientific-schematics": {
+      "description": "AI-powered diagram and schematic generation for scientific documents",
+      "file": ".opencode/agents/scientific-schematics.md"
+    },
+    "research-grants": {
+      "description": "Grant proposal writing for NSF, NIH, DOE, DARPA with agency-specific formatting",
+      "file": ".opencode/agents/research-grants.md"
+    },
+    "clinical-reports": {
+      "description": "Clinical documentation including case reports, trial reports, and patient records",
+      "file": ".opencode/agents/clinical-reports.md"
+    },
+    "clinical-decision-support": {
+      "description": "Evidence-based clinical decision support for cohorts and treatment guidelines",
+      "file": ".opencode/agents/clinical-decision-support.md"
+    },
+    "hypothesis-generation": {
+      "description": "Scientific hypothesis development with experimental design patterns",
+      "file": ".opencode/agents/hypothesis-generation.md"
+    },
+    "scientific-slides": {
+      "description": "Research presentation and slide deck creation",
+      "file": ".opencode/agents/scientific-slides.md"
+    },
+    "latex-posters": {
+      "description": "LaTeX-based conference poster generation",
+      "file": ".opencode/agents/latex-posters.md"
+    },
+    "pptx-posters": {
+      "description": "PowerPoint-based scientific poster creation",
+      "file": ".opencode/agents/pptx-posters.md"
+    },
+    "infographics": {
+      "description": "Scientific infographic and visual summary generation",
+      "file": ".opencode/agents/infographics.md"
+    },
+    "market-research-reports": {
+      "description": "Comprehensive market analysis reports with data visualization",
+      "file": ".opencode/agents/market-research-reports.md"
+    },
+    "treatment-plans": {
+      "description": "Individual patient treatment planning and documentation",
+      "file": ".opencode/agents/treatment-plans.md"
+    },
+    "venue-templates": {
+      "description": "Venue-specific writing styles and formatting guides",
+      "file": ".opencode/agents/venue-templates.md"
+    },
+    "scientific-critical-thinking": {
+      "description": "Critical evaluation frameworks for scientific reasoning",
+      "file": ".opencode/agents/scientific-critical-thinking.md"
+    },
+    "scholar-evaluation": {
+      "description": "Quantitative research quality evaluation frameworks",
+      "file": ".opencode/agents/scholar-evaluation.md"
+    },
+    "parallel-web": {
+      "description": "Parallel web search, URL extraction, and deep research",
+      "file": ".opencode/agents/parallel-web.md"
+    },
+    "paper-2-web": {
+      "description": "Convert papers to web content, posters, and videos",
+      "file": ".opencode/agents/paper-2-web.md"
+    },
+    "markitdown": {
+      "description": "Document conversion to markdown (PDF, DOCX, PPTX, XLSX)",
+      "file": ".opencode/agents/markitdown.md"
+    },
+    "document-skills": {
+      "description": "Document manipulation skills for DOCX, PDF, PPTX, XLSX",
+      "file": ".opencode/agents/document-skills.md"
+    },
+    "generate-image": {
+      "description": "AI image generation for scientific illustrations",
+      "file": ".opencode/agents/generate-image.md"
+    }
+  },
+  "commands": {
+    "scientific-writer-init": {
+      "description": "Initialize the current project with Scientific Writer configuration",
+      "file": ".opencode/commands/scientific-writer-init.md"
+    }
+  },
+  "defaultAgent": "scientific-writing"
+}
