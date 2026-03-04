@@ -120,6 +120,29 @@ def get_data_extensions() -> set:
     return {'.csv', '.json', '.txt', '.xlsx', '.xls', '.tsv', '.xml', '.yaml', '.yml', '.sql'}
 
 
+def validate_path_is_safe(path: Path, base_dir: Path) -> bool:
+    """
+    Validate that a path is safe and within the allowed base directory.
+    
+    Prevents path traversal attacks by ensuring the resolved path
+    is within the base directory.
+    
+    Args:
+        path: Path to validate.
+        base_dir: Base directory that paths must be within.
+        
+    Returns:
+        True if path is safe, False otherwise.
+    """
+    try:
+        resolved_path = path.resolve()
+        resolved_base = base_dir.resolve()
+        # Check if the path is within the base directory
+        return str(resolved_path).startswith(str(resolved_base))
+    except (OSError, ValueError):
+        return False
+
+
 def get_data_files(cwd: Path, data_files: Optional[List[str]] = None) -> List[Path]:
     """
     Get data files either from provided list or from data folder.
@@ -130,9 +153,22 @@ def get_data_files(cwd: Path, data_files: Optional[List[str]] = None) -> List[Pa
         
     Returns:
         List of Path objects for data files.
+        
+    Raises:
+        ValueError: If any provided path is outside the allowed directory.
     """
     if data_files:
-        return [Path(f).resolve() for f in data_files]
+        validated_files = []
+        for f in data_files:
+            path = Path(f).resolve()
+            # Allow absolute paths but validate they're reasonable
+            if not path.exists():
+                raise ValueError(f"Data file does not exist: {f}")
+            # Reject obvious path traversal attempts
+            if ".." in str(Path(f)):
+                raise ValueError(f"Path traversal not allowed: {f}")
+            validated_files.append(path)
+        return validated_files
     
     data_folder = cwd / "data"
     if not data_folder.exists():

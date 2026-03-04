@@ -296,7 +296,8 @@ def generate_report(data, output_dir, prefix='survival'):
             try:
                 surv_12m = kmf.survival_function_at_times(12).values[0]
                 surv_24m = kmf.survival_function_at_times(24).values[0] if data['time'].max() >= 24 else None
-            except:
+            except (IndexError, ValueError, KeyError) as e:
+                # Survival times may not be available for all time points
                 surv_12m = None
                 surv_24m = None
             
@@ -356,7 +357,8 @@ def generate_report(data, output_dir, prefix='survival'):
             try:
                 surv_12m = kmf.survival_function_at_times(12).values[0]
                 f.write(f"{surv_12m*100:.0f}\\% & ")
-            except:
+            except (IndexError, ValueError, KeyError):
+                # Survival time not available for this group
                 f.write("-- & ")
         f.write("-- & -- \\\\\n")
         
